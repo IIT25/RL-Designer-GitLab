@@ -1,13 +1,16 @@
 {
   "services": {
     "frontend": {
-      "entrypoint": ".",
-      "framework": "nextjs",
-      "root": "./"
+      "root": "./",
+      "framework": "nextjs"
     },
     "backend": {
-      "entrypoint": "./index.py",
-      "root": "./api/"
+      "root": "api/",
+      "entrypoint": "index:app"
     }
-  }
+  },
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": { "service": "backend" } },
+    { "source": "/(.*)", "destination": { "service": "frontend" } }
+  ]
 }
