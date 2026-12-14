@@ -21,7 +21,7 @@ DATA_DIR = API_DIR / "data"
 AROS_BIN = API_DIR / "bin" / "aros"
 
 
-@app.route("/mrna", methods=["GET"])
+@app.route("api/mrna", methods=["GET"])
 def mrna_suggestion():
     cutoff = 5
     query = request.args.get('query')
@@ -70,7 +70,7 @@ def mrna_suggestion():
     return jsonify({"sequence": sequence_result, 
                 "suggestions": suggestions})
 
-@app.route("/suggest", methods=['GET'])
+@app.route("api/suggest", methods=['GET'])
 def mirna_suggestion():
     query = request.args.get('query')
     cutoff = 5
@@ -92,7 +92,7 @@ def mirna_suggestion():
 
 
 
-@app.route("/construct", methods=['POST'])
+@app.route("api/construct", methods=['POST'])
 def python_route():
     if request.method == 'POST':
         req_data = request.get_json()
@@ -487,7 +487,7 @@ def construct_design(use_aros, use_RL2, domains):
         return [res_sequence, "", full_seq, res_structure, structure_map, mfe]
 
 '''
-@app.route("/pdb", methods=['POST'])
+@app.route("api/pdb", methods=['POST'])
 def pdb_file():
     import pyfurnace as pf
     req_data = request.get_json()
@@ -528,7 +528,7 @@ def pdb_file():
     origami.save_3d_model(path, pdb=True)
     return jsonify({"path": path[2:]})
 '''
-@app.route("/pdb", methods=['POST'])
+@app.route("api/pdb", methods=['POST'])
 def pdb_file():
     '''req_data = request.get_json()
     sequence = req_data['seq']
@@ -564,7 +564,7 @@ def serve_pdb(filename):
         abort(404)
 
 
-@app.route("/target", methods=['GET'])
+@app.route("api/target", methods=['GET'])
 def target_disease():
     query = request.args.get('query')
     df = pd.read_excel("./data/HMDD.xlsx")
@@ -573,7 +573,7 @@ def target_disease():
     descriptions = diease_assoc_rows['description'].tolist()
     return jsonify({"results": miRNAs, "descriptions": descriptions})
 
-@app.route("/advanced", methods=['POST'])
+@app.route("api/advanced", methods=['POST'])
 def advanced_construct():
     if request.method == 'POST':
         req_data = request.get_json()
